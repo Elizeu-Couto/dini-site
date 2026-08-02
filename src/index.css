@@ -1,0 +1,150 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* --- Lenis (scroll suave) --- */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+body {
+  @apply font-sans text-ink-700 bg-white antialiased;
+}
+
+/* Foco visível para navegação por teclado */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid theme('colors.signal.500');
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* --- Scroll reveal (Intersection Observer) --- */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger helper — aplicado via style inline transition-delay pelos componentes */
+
+/* --- Parallax layers (Hero) --- */
+.parallax-layer {
+  will-change: transform;
+}
+
+/* --- Card hover em camadas --- */
+.tech-card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.tech-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(242, 129, 29, 0.08), rgba(242, 129, 29, 0));
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+  z-index: -1;
+}
+
+.tech-card:hover::before,
+.tech-card:focus-within::before {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.tech-card .tech-card-title {
+  transition: transform 0.35s ease;
+}
+
+.tech-card:hover .tech-card-title,
+.tech-card:focus-within .tech-card-title {
+  transform: translateX(6px);
+}
+
+.tech-card-extra {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.tech-card:hover .tech-card-extra,
+.tech-card:focus-within .tech-card-extra {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Em telas touch (sem hover), a informação extra fica sempre visível */
+@media (hover: none) {
+  .tech-card-extra {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .tech-card::before {
+    display: none;
+  }
+}
+
+/* --- Respeita prefers-reduced-motion --- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .parallax-layer {
+    transform: none !important;
+  }
+
+  .tech-card::before,
+  .tech-card-title,
+  .tech-card-extra {
+    transition: none !important;
+  }
+
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* Faixa de circuito — elemento de assinatura visual sutil usado como divisor */
+.circuit-trace {
+  stroke-dasharray: 6 10;
+}
